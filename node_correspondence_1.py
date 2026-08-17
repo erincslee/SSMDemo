@@ -47,7 +47,7 @@ temp_dir = os.path.join(OUTPUT_DIR,"temp BCPD files")
 mean_mesh_fname = Path(os.path.join(OUTPUT_DIR,'BCPD Round 1','mean_mesh.stl'));
 #If True, compute new mean mesh from initial BCPD round.
 #If False, load old mean mesh to use for final round of BCPD
-overwrite_mean = False
+overwrite_mean = True
 
 #Location of registered meshes to use for SSM
 output_meshes_fname = Path(os.path.join(OUTPUT_DIR,'BCPD Final Round','registered_meshes.pkl'))
@@ -141,7 +141,8 @@ for i,mesh in enumerate(meshes_roughAligned):
 # -----------------------------------------------------------------------
 
 if overwrite_mean is True:
-    
+
+    os.makedirs(temp_dir, exist_ok=True)
     meshes_BCPDinit = []
     for i,mesh in enumerate(meshes_ICPAligned):
         
@@ -177,7 +178,7 @@ if overwrite_mean is True:
             
     #Now, calculate mean mesh to use as reference for next round
     #This function calculates the mean coordinates then resamples the surface for uniform triangle size
-    mean_mesh = compute_mean_mesh(meshes_BCPDinit)
+    mean_mesh = compute_mean_mesh(meshes_BCPDinit, n_pts)
     
     p4 = BackgroundPlotter(title="4: Mean Mesh from First round of ICP after remeshing")
     p4.add_mesh(mean_mesh,style="wireframe")
