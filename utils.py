@@ -89,7 +89,7 @@ def compute_mean_mesh(meshes, #list of PyVista Meshes that have same number of v
     mean_mesh = meshes[0].copy()    
     mean_mesh.points = mean_coords
     
-    #resample points for uniform spaciong
+    #resample points for uniform spacing
     mean_mesh.acvd.remesh(n_clusters=resample_pts,
                           subdivide=3)
     
